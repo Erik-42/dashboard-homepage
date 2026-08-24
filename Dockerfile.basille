@@ -1,0 +1,65 @@
+# Image Basille : Homepage upstream + overlay Vitrine (custom.css / custom.js)
+# Build : docker build -f Dockerfile.basille .
+#
+# Reprend le Dockerfile upstream (ne pas passer CI=true — sinon le build pnpm est sauté).
+
+# =========================
+# Builder Stage
+# =========================
+FROM node:22-slim AS builder
+WORKDIR /app
+
+RUN mkdir config
+COPY . .
+
+ARG CI
+ARG BUILDTIME
+ARG VERSION
+ARG REVISION
+ENV CI=$CI
+
+RUN if [ "$CI" != "true" ]; then \
+  corepack enable && corepack prepare pnpm@latest --activate && \
+  pnpm install --frozen-lockfile --prefer-offline && \
+  NEXT_TELEMETRY_DISABLED=1 \
+  NEXT_PUBLIC_BUILDTIME=$BUILDTIME \
+  NEXT_PUBLIC_VERSION=$VERSION \
+  NEXT_PUBLIC_REVISION=$REVISION \
+  pnpm run build; \
+  else \
+  echo "Using prebuilt app from CI context"; \
+  fi
+
+# =========================
+# Runtime Stage
+# =========================
+FROM node:22-alpine AS runner
+LABEL org.opencontainers.image.title="dashboard-homepage"
+LABEL org.opencontainers.image.description="Homepage (gethomepage) + overlay Vitrine Basille"
+LABEL org.opencontainers.image.source="https://gitlab.basillecorp.dev/basille/apps/dashboard-homepage"
+
+WORKDIR /app
+
+COPY --link --chown=1000:1000 /public ./public/
+COPY --link --chmod=755 docker-entrypoint.sh /usr/local/bin/
+
+COPY --link --from=builder --chown=1000:1000 /app/.next/standalone/ ./
+COPY --link --from=builder --chown=1000:1000 /app/.next/static/ ./.next/static
+
+# Overlay Vitrine (thème + JS) — surchargé par un volume /app/config si besoin
+COPY --link --chown=1000:1000 overlay/config/ ./config/
+
+RUN apk add --no-cache su-exec iputils-ping shadow
+
+USER root
+
+ENV NODE_ENV=production
+ENV HOSTNAME=::
+ENV PORT=3000
+EXPOSE $PORT
+
+HEALTHCHECK --interval=10s --timeout=3s --start-period=20s \
+  CMD wget --no-verbose --tries=1 --spider -Y off http://127.0.0.1:$PORT/api/healthcheck || exit 1
+
+ENTRYPOINT ["docker-entrypoint.sh"]
+CMD ["node", "server.js"]

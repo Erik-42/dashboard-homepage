@@ -1,0 +1,314 @@
+/* Thèmes dashboard unifiés — Vitrine + Admin (dark / light / wcag) */
+
+html.vitrine-dashboard-theme--dark {
+  color-scheme: dark;
+  --vitrine-page-bg:
+    radial-gradient(1100px 520px at 12% -8%, #0b2748 0%, transparent 55%),
+    radial-gradient(800px 420px at 92% 0%, #061526 0%, transparent 48%),
+    linear-gradient(180deg, var(--vitrine-bg-mid) 0%, var(--vitrine-bg) 42%, #000208 100%);
+  --admin-bg: var(--vitrine-bg);
+  --admin-bg-gradient:
+    radial-gradient(1100px 520px at 12% -8%, #0b2748 0%, transparent 55%),
+    radial-gradient(800px 420px at 92% 0%, #061526 0%, transparent 48%),
+    linear-gradient(180deg, var(--vitrine-bg-mid) 0%, var(--vitrine-bg) 42%, #000208 100%);
+  --admin-panel: var(--vitrine-card);
+  --admin-border: var(--vitrine-border);
+  --admin-text: var(--vitrine-text);
+  --admin-muted: var(--vitrine-muted);
+  --admin-accent: var(--vitrine-accent-soft);
+  --admin-danger: var(--vitrine-danger);
+  --admin-ok: var(--vitrine-ok);
+  --admin-warn: var(--vitrine-warn);
+  --admin-surface: var(--vitrine-card);
+  --admin-surface-muted: color-mix(in srgb, var(--vitrine-card) 70%, transparent);
+  --admin-input-bg: color-mix(in srgb, var(--vitrine-bg) 88%, #000 12%);
+  --admin-on-accent: #020617;
+  --admin-header-bg: color-mix(in srgb, var(--vitrine-card) 92%, transparent);
+}
+
+html.vitrine-dashboard-theme--light {
+  color-scheme: light;
+  --vitrine-bg: #e2e8f0;
+  --vitrine-bg-mid: #f1f5f9;
+  --vitrine-card: rgba(255, 255, 255, 0.98);
+  --vitrine-card-hover: #ffffff;
+  --vitrine-border: rgba(15, 23, 42, 0.18);
+  --vitrine-accent-soft: #2563eb;
+  --vitrine-text: #0f172a;
+  --vitrine-muted: #475569;
+  --vitrine-ok: #059669;
+  --vitrine-warn: #d97706;
+  --vitrine-danger: #dc2626;
+  --vitrine-page-bg:
+    radial-gradient(900px 420px at 12% -8%, rgba(191, 219, 254, 0.55) 0%, transparent 55%),
+    linear-gradient(180deg, var(--vitrine-bg-mid) 0%, var(--vitrine-bg) 42%, #cbd5e1 100%);
+  --admin-bg: var(--vitrine-bg);
+  --admin-bg-gradient: linear-gradient(180deg, #f1f5f9 0%, #e2e8f0 55%, #cbd5e1 100%);
+  --admin-panel: var(--vitrine-card);
+  --admin-border: var(--vitrine-border);
+  --admin-text: var(--vitrine-text);
+  --admin-muted: var(--vitrine-muted);
+  --admin-accent: var(--vitrine-accent-soft);
+  --admin-danger: var(--vitrine-danger);
+  --admin-ok: var(--vitrine-ok);
+  --admin-warn: var(--vitrine-warn);
+  --admin-surface: var(--vitrine-card);
+  --admin-surface-muted: rgba(255, 255, 255, 0.88);
+  --admin-input-bg: #f8fafc;
+  --admin-on-accent: #ffffff;
+  --admin-header-bg: rgba(255, 255, 255, 0.92);
+}
+
+html.vitrine-dashboard-theme--wcag {
+  color-scheme: dark;
+  --vitrine-bg: #000000;
+  --vitrine-bg-mid: #0a0a0a;
+  --vitrine-card: #0f0f0f;
+  --vitrine-card-hover: #1a1a1a;
+  --vitrine-border: #ffffff;
+  --vitrine-accent-soft: #7ec8ff;
+  --vitrine-text: #ffffff;
+  --vitrine-muted: #d4d4d4;
+  --vitrine-ok: #5dff9a;
+  --vitrine-warn: #ffe066;
+  --vitrine-danger: #ff8a8a;
+  --vitrine-page-bg: #000000;
+  --cat-cicd: #6cb4ff;
+  --cat-projets: #c4b5fd;
+  --cat-gestion: #5dff9a;
+  --cat-infra: #67d4ff;
+  --cat-docker: #38bdf8;
+  --cat-ia: #f9a8d4;
+  --cat-hermes: #f0abfc;
+  --cat-outils: #5eead4;
+  --cat-scripts: #fcd34d;
+  --admin-bg: var(--vitrine-bg);
+  --admin-bg-gradient: none;
+  --admin-panel: var(--vitrine-card);
+  --admin-border: var(--vitrine-border);
+  --admin-text: var(--vitrine-text);
+  --admin-muted: var(--vitrine-muted);
+  --admin-accent: var(--vitrine-accent-soft);
+  --admin-danger: var(--vitrine-danger);
+  --admin-ok: var(--vitrine-ok);
+  --admin-warn: var(--vitrine-warn);
+  --admin-surface: var(--vitrine-card);
+  --admin-surface-muted: var(--vitrine-card-hover);
+  --admin-input-bg: #000000;
+  --admin-on-accent: #000000;
+  --admin-header-bg: var(--vitrine-card);
+}
+
+/* Vitrine — fond clair */
+html.vitrine-dashboard-theme--light,
+html.vitrine-dashboard-theme--light body,
+html.vitrine-dashboard-theme--light #__next,
+html.vitrine-dashboard-theme--light main {
+  background: var(--vitrine-page-bg) !important;
+  color: var(--vitrine-text) !important;
+}
+
+html.vitrine-dashboard-theme--light .information-widget-greeting,
+html.vitrine-dashboard-theme--light .vitrine-header__title {
+  color: var(--vitrine-text) !important;
+}
+
+html.vitrine-dashboard-theme--light #tabs [role="tab"] {
+  background: rgba(255, 255, 255, 0.92) !important;
+  color: var(--vitrine-muted) !important;
+}
+
+html.vitrine-dashboard-theme--light #tabs [role="tab"][aria-selected="true"] {
+  color: var(--vitrine-text) !important;
+}
+
+html.vitrine-dashboard-theme--light .vitrine-docker-subtabs__btn {
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--vitrine-muted);
+}
+
+/* Vitrine — WCAG */
+html.vitrine-dashboard-theme--wcag,
+html.vitrine-dashboard-theme--wcag body,
+html.vitrine-dashboard-theme--wcag #__next,
+html.vitrine-dashboard-theme--wcag main {
+  background: var(--vitrine-page-bg) !important;
+  color: var(--vitrine-text) !important;
+}
+
+html.vitrine-dashboard-theme--wcag .service-card,
+html.vitrine-dashboard-theme--wcag .bookmark {
+  border-width: 2px !important;
+  border-left-width: 4px !important;
+  border-color: var(--vitrine-border) !important;
+  box-shadow: none !important;
+}
+
+html.vitrine-dashboard-theme--wcag .service-group-name,
+html.vitrine-dashboard-theme--wcag [class*="ServiceGroup"] h2 {
+  font-size: 0.85rem !important;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+html.vitrine-dashboard-theme--wcag .service-description,
+html.vitrine-dashboard-theme--wcag [class*="service-desc"] {
+  color: var(--vitrine-muted) !important;
+}
+
+html.vitrine-dashboard-theme--wcag #tabs [role="tab"] {
+  border-width: 2px !important;
+  color: var(--vitrine-text) !important;
+}
+
+html.vitrine-dashboard-theme--wcag #tabs [role="tab"][aria-selected="true"] {
+  border-color: var(--vitrine-text) !important;
+  box-shadow: inset 0 -3px 0 var(--vitrine-accent-soft);
+}
+
+html.vitrine-dashboard-theme--wcag .vitrine-docker-subtabs__btn {
+  border-width: 2px !important;
+  color: var(--vitrine-text) !important;
+}
+
+html.vitrine-dashboard-theme--wcag .vitrine-header__admin,
+html.vitrine-dashboard-theme--wcag .vitrine-script-btn,
+html.vitrine-dashboard-theme--wcag .vitrine-new-app-card__badge {
+  border-width: 2px !important;
+}
+
+html.vitrine-dashboard-theme--wcag a:focus-visible,
+html.vitrine-dashboard-theme--wcag button:focus-visible,
+html.vitrine-dashboard-theme--wcag [role="tab"]:focus-visible,
+html.vitrine-dashboard-theme--wcag .service-card:focus-within {
+  outline: 3px solid var(--vitrine-accent-soft) !important;
+  outline-offset: 2px;
+}
+
+/* Admin — surfaces (light / wcag) : écrase les fonds hardcodés des panneaux */
+html.vitrine-dashboard-theme--light .vitrine-admin__header,
+html.vitrine-dashboard-theme--wcag .vitrine-admin__header,
+html.vitrine-dashboard-theme--light .admin-form-actions,
+html.vitrine-dashboard-theme--wcag .admin-form-actions {
+  background: var(--admin-header-bg) !important;
+  border-color: var(--admin-border) !important;
+}
+
+html.vitrine-dashboard-theme--light .admin-sidebar,
+html.vitrine-dashboard-theme--wcag .admin-sidebar {
+  background: var(--admin-surface-muted) !important;
+  border-color: var(--admin-border) !important;
+}
+
+html.vitrine-dashboard-theme--light .admin-panel__section,
+html.vitrine-dashboard-theme--light .admin-panel__card,
+html.vitrine-dashboard-theme--light .service-form,
+html.vitrine-dashboard-theme--light .service-list,
+html.vitrine-dashboard-theme--light [class*="__form-wrap"],
+html.vitrine-dashboard-theme--light [class*="__item"],
+html.vitrine-dashboard-theme--light [class*="__card"],
+html.vitrine-dashboard-theme--light [class*="__dialog"],
+html.vitrine-dashboard-theme--light [class*="__output"],
+html.vitrine-dashboard-theme--light [class*="-form__section"],
+html.vitrine-dashboard-theme--wcag .admin-panel__section,
+html.vitrine-dashboard-theme--wcag .admin-panel__card,
+html.vitrine-dashboard-theme--wcag .service-form,
+html.vitrine-dashboard-theme--wcag .service-list,
+html.vitrine-dashboard-theme--wcag [class*="__form-wrap"],
+html.vitrine-dashboard-theme--wcag [class*="__item"],
+html.vitrine-dashboard-theme--wcag [class*="__card"],
+html.vitrine-dashboard-theme--wcag [class*="__dialog"],
+html.vitrine-dashboard-theme--wcag [class*="__output"],
+html.vitrine-dashboard-theme--wcag [class*="-form__section"] {
+  background: var(--admin-surface) !important;
+  border-color: var(--admin-border) !important;
+  color: var(--admin-text);
+}
+
+html.vitrine-dashboard-theme--light [class*="__input"],
+html.vitrine-dashboard-theme--light [class*="__select"],
+html.vitrine-dashboard-theme--light [class*="__textarea"],
+html.vitrine-dashboard-theme--light .config-editor__textarea,
+html.vitrine-dashboard-theme--wcag [class*="__input"],
+html.vitrine-dashboard-theme--wcag [class*="__select"],
+html.vitrine-dashboard-theme--wcag [class*="__textarea"],
+html.vitrine-dashboard-theme--wcag .config-editor__textarea {
+  background: var(--admin-input-bg) !important;
+  color: var(--admin-text) !important;
+  border-color: var(--admin-border) !important;
+}
+
+html.vitrine-dashboard-theme--light [class*="__submit"],
+html.vitrine-dashboard-theme--light [class*="__save"],
+html.vitrine-dashboard-theme--light [class*="__add"],
+html.vitrine-dashboard-theme--light [class*="__renew"],
+html.vitrine-dashboard-theme--light [class*="__check"],
+html.vitrine-dashboard-theme--light [class*="__run"],
+html.vitrine-dashboard-theme--wcag [class*="__submit"],
+html.vitrine-dashboard-theme--wcag [class*="__save"],
+html.vitrine-dashboard-theme--wcag [class*="__add"],
+html.vitrine-dashboard-theme--wcag [class*="__renew"],
+html.vitrine-dashboard-theme--wcag [class*="__check"],
+html.vitrine-dashboard-theme--wcag [class*="__run"] {
+  color: var(--admin-on-accent) !important;
+}
+
+/* Recharger = souvent fond transparent → texte lisible, pas le blanc « on-accent » */
+html.vitrine-dashboard-theme--light [class*="__reload"],
+html.vitrine-dashboard-theme--wcag [class*="__reload"],
+html.vitrine-dashboard-theme--light [class*="__cancel"],
+html.vitrine-dashboard-theme--wcag [class*="__cancel"] {
+  color: var(--admin-text) !important;
+}
+
+/* Boutons Recharger à fond accent (Applications, Certificats…) */
+html.vitrine-dashboard-theme--light .applications-panel__reload,
+html.vitrine-dashboard-theme--light .certificates-panel__reload,
+html.vitrine-dashboard-theme--wcag .applications-panel__reload,
+html.vitrine-dashboard-theme--wcag .certificates-panel__reload {
+  color: var(--admin-on-accent) !important;
+}
+
+html.vitrine-dashboard-theme--light [class*="__title"],
+html.vitrine-dashboard-theme--light [class*="__name"],
+html.vitrine-dashboard-theme--light [class*="__legend"],
+html.vitrine-dashboard-theme--wcag [class*="__title"],
+html.vitrine-dashboard-theme--wcag [class*="__name"],
+html.vitrine-dashboard-theme--wcag [class*="__legend"] {
+  color: var(--admin-text);
+}
+
+html.vitrine-dashboard-theme--light [class*="__lead"],
+html.vitrine-dashboard-theme--light [class*="__hint"],
+html.vitrine-dashboard-theme--light [class*="__meta"],
+html.vitrine-dashboard-theme--light [class*="__desc"],
+html.vitrine-dashboard-theme--light [class*="__summary"],
+html.vitrine-dashboard-theme--wcag [class*="__lead"],
+html.vitrine-dashboard-theme--wcag [class*="__hint"],
+html.vitrine-dashboard-theme--wcag [class*="__meta"],
+html.vitrine-dashboard-theme--wcag [class*="__desc"],
+html.vitrine-dashboard-theme--wcag [class*="__summary"] {
+  color: var(--admin-muted);
+}
+
+html.vitrine-dashboard-theme--wcag .admin-form-actions {
+  border-width: 2px !important;
+}
+
+html.vitrine-dashboard-theme--wcag a:focus-visible,
+html.vitrine-dashboard-theme--wcag button:focus-visible,
+html.vitrine-dashboard-theme--wcag input:focus-visible,
+html.vitrine-dashboard-theme--wcag select:focus-visible {
+  outline: 3px solid var(--admin-accent) !important;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.vitrine-dashboard-theme--wcag *,
+  html.vitrine-dashboard-theme--wcag *::before,
+  html.vitrine-dashboard-theme--wcag *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

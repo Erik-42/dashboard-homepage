@@ -1,0 +1,184 @@
+/* Barre de progression flux CI/CD — cartes Projets */
+.vitrine-progress-bar {
+  display: grid;
+  gap: 0.28rem;
+  width: 100%;
+}
+
+.vitrine-progress-bar[hidden] {
+  display: none !important;
+}
+
+.vitrine-progress-bar__steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.2rem;
+  width: 100%;
+}
+
+.vitrine-progress-bar__step {
+  display: block;
+  padding: 0.12rem 0.1rem;
+  border-radius: 0.2rem;
+  font-size: 0.58rem;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  text-align: center;
+  line-height: 1.15;
+  color: var(--vitrine-muted);
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid rgba(56, 120, 200, 0.14);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vitrine-progress-bar__step--done {
+  color: #ecfdf5;
+  background: rgba(52, 211, 153, 0.22);
+  border-color: rgba(52, 211, 153, 0.45);
+}
+
+.vitrine-progress-bar__step--active {
+  color: #fffbeb;
+  background: rgba(251, 191, 36, 0.22);
+  border-color: rgba(251, 191, 36, 0.45);
+}
+
+.vitrine-progress-bar__step--ready {
+  color: #eff6ff;
+  background: rgba(59, 130, 246, 0.28);
+  border-color: rgba(59, 130, 246, 0.5);
+}
+
+.vitrine-progress-bar__step--error {
+  color: #fff1f2;
+  background: rgba(248, 113, 113, 0.24);
+  border-color: rgba(248, 113, 113, 0.5);
+}
+
+.vitrine-progress-bar__track {
+  position: relative;
+  height: 0.42rem;
+  overflow: hidden;
+  border: 1px solid rgba(56, 120, 200, 0.22);
+  background: rgba(2, 6, 23, 0.65);
+  border-radius: 0.15rem;
+}
+
+.vitrine-progress-bar__fill {
+  height: 100%;
+  width: 0%;
+  background: var(--cat-projets, #a78bfa);
+  transition: width 0.25s ease;
+}
+
+.vitrine-progress-bar--ok .vitrine-progress-bar__fill {
+  background: var(--vitrine-ok, #34d399);
+}
+
+.vitrine-progress-bar--err .vitrine-progress-bar__fill {
+  background: var(--vitrine-danger, #f87171);
+}
+
+.vitrine-progress-bar--indeterminate .vitrine-progress-bar__fill {
+  width: 35% !important;
+  animation: vitrine-progress-bar-slide 1.1s ease-in-out infinite;
+}
+
+.vitrine-progress-bar__label {
+  margin: 0;
+  font-size: 0.68rem;
+  line-height: 1.25;
+  color: var(--vitrine-muted);
+}
+
+/* Pied carte Projets */
+.vitrine-projets__foot {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.35rem;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 0.35rem;
+}
+
+.vitrine-projets-deploy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  width: 100%;
+  min-height: 2rem;
+  padding: 0.35rem 0.65rem;
+  border: 1px solid rgba(167, 139, 250, 0.45);
+  border-radius: 0.35rem;
+  background: rgba(167, 139, 250, 0.16);
+  color: var(--vitrine-text);
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.vitrine-projets-deploy:hover:not(:disabled) {
+  background: rgba(167, 139, 250, 0.28);
+  border-color: rgba(167, 139, 250, 0.65);
+}
+
+.vitrine-projets-deploy:disabled,
+.vitrine-projets-deploy[hidden] {
+  display: none !important;
+}
+
+.vitrine-projets-deploy--busy {
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+.vitrine-projets-deploy--done {
+  border-color: rgba(52, 211, 153, 0.45);
+  background: rgba(52, 211, 153, 0.14);
+  color: #d1fae5;
+  cursor: default;
+}
+
+[data-vitrine-cat="projets"] .service-card,
+.service-group[data-vitrine-cat="projets"] .service-card {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  height: 100% !important;
+}
+
+[data-vitrine-cat="projets"] .service,
+.service-group[data-vitrine-cat="projets"] .service,
+[data-vitrine-cat="projets"] .service > a,
+.service-group[data-vitrine-cat="projets"] .service > a {
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100% !important;
+}
+
+[data-vitrine-cat="projets"] .services-list,
+.service-group[data-vitrine-cat="projets"] .services-list {
+  align-items: stretch !important;
+}
+
+@keyframes vitrine-progress-bar-slide {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(320%);
+  }
+}
+
+@media (max-width: 768px) {
+  .vitrine-progress-bar__step {
+    font-size: 0.52rem;
+    padding: 0.1rem 0.05rem;
+  }
+}

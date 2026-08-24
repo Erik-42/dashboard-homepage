@@ -1,0 +1,70 @@
+/* Voyant statut — sous le titre, à gauche (cartes Flux CI/CD) */
+.vitrine-card-status {
+  display: inline-flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.28rem;
+  align-self: flex-start;
+  flex: 0 0 auto;
+  margin: 0 0 0.25rem;
+  padding: 0.1rem 0;
+  min-height: 0.85rem;
+  overflow: visible;
+}
+
+.vitrine-card-status__dot {
+  display: inline-block;
+  width: 0.52rem;
+  height: 0.52rem;
+  border-radius: 999px;
+  flex: 0 0 auto;
+  overflow: visible;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.3);
+}
+
+.vitrine-card-status__dot--ok {
+  background: var(--vitrine-ok, #34d399);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.3),
+    0 0 0.28rem rgba(52, 211, 153, 0.45);
+}
+
+.vitrine-card-status__dot--warn {
+  background: var(--vitrine-warn, #fbbf24);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.3),
+    0 0 0.28rem rgba(251, 191, 36, 0.4);
+  animation: vitrine-card-status-pulse 1.6s ease-in-out infinite;
+}
+
+.vitrine-card-status__dot--danger {
+  background: var(--vitrine-danger, #f87171);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.3),
+    0 0 0.28rem rgba(248, 113, 113, 0.4);
+}
+
+.vitrine-card-status__dot--unknown {
+  background: #64748b;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.3);
+}
+
+.vitrine-card-status__label {
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  color: var(--vitrine-muted, #8fa3bf);
+  white-space: nowrap;
+}
+
+@keyframes vitrine-card-status-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}

@@ -1,0 +1,18 @@
+# À intégrer dans votre compose Homepage / Glances
+# Monte le FS hôte pour que disk: /rootfs fonctionne dans les widgets
+services:
+  glances:
+    image: nicolargo/glances:latest-full
+    environment:
+      TZ: Europe/Paris
+      GLANCES_OPT: "-w"
+    pid: host
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - /etc/os-release:/etc/os-release:ro
+      - /:/rootfs:ro
+    ports:
+      - "127.0.0.1:61208:61208"
+      # Optionnel : IP VPN/LAN pour liens cliquables depuis le navigateur
+      # - "10.13.13.7:61208:61208"
+    restart: unless-stopped

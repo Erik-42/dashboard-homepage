@@ -1,0 +1,15 @@
+# Exemple — moniteurs Glances (à fusionner dans widgets.yaml)
+# url = API (réseau Docker) ; href = URL ouverte dans le navigateur (LAN/VPN)
+- glances:
+    url: http://glances:61208
+    href: http://10.13.13.7:61208
+    version: 4
+    cpu: true
+    mem: true
+    uptime: true
+    disk:
+      - /rootfs
+    diskUnits: bytes
+    label: Serveur (prod)
+    expanded: true
+    refresh: 5000
